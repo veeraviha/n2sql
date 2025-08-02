@@ -1,0 +1,6 @@
+streamlit>=1.28.0
+pandas>=1.5.0
+openai>=0.28.0
+sqlalchemy>=2.0.0
+pymysql>=1.0.0
+psycopg2-binary>=2.9.0
