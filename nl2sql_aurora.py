@@ -40,7 +40,7 @@ class AuroraMySQLManager:
             self.connection = self.engine.connect()
             result = self.connection.execute(text("SELECT VERSION() as version"))
             version = result.fetchone()[0]
-            st.success(f"✅ Connected to Aurora MySQL: {version}")
+            st.success(f"Connected to Aurora MySQL: {version}")
             return True
         except Exception as e:
             st.error(f"Aurora MySQL connection failed: {str(e)}")
@@ -155,7 +155,7 @@ MySQL Query:
         # Updated for OpenAI v1.0+ API
         client = openai.OpenAI(api_key=api_key)
         response = client.chat.completions.create(
-            model="gpt-4-turbo",
+            model="gpt-4o",
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
             max_tokens=500
@@ -245,7 +245,7 @@ def main():
                     st.subheader(f"Sample from {selected_table}")
                     st.dataframe(sample_data, use_container_width=True)
         
-        st.subheader("💬 Ask Your HR Question")
+        st.subheader("Ask Your HR Question")
         natural_query = st.text_area(
             "Enter your HR analytics question in plain English:",
             placeholder="e.g., Show me the average salary by department for active employees",
@@ -295,3 +295,4 @@ def main():
 if __name__ == "__main__":
 
     main()
+
