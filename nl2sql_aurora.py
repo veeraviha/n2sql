@@ -155,7 +155,7 @@ MySQL Query:
         # Updated for OpenAI v1.0+ API
         client = openai.OpenAI(api_key=api_key)
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-3.5-turbo",
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
             max_tokens=500
@@ -295,4 +295,5 @@ def main():
 if __name__ == "__main__":
 
     main()
+
 
