@@ -155,7 +155,7 @@ MySQL Query:
         # Updated for OpenAI v1.0+ API
         client = openai.OpenAI(api_key=api_key)
         response = client.chat.completions.create(
-            model="gpt-3.5-turbo",
+            model="gpt-4-turbo",
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
             max_tokens=500
@@ -177,7 +177,7 @@ def main():
         st.session_state.connected = False
 
     with st.sidebar:
-        st.header("🔑 Configuration")
+        st.header("Configuration")
         if "openai_api_key" not in st.session_state:
             st.session_state.openai_api_key = ""
         api_key = st.text_input(
@@ -190,18 +190,18 @@ def main():
             st.session_state.openai_api_key = api_key
         st.markdown("---")
         if st.session_state.connected:
-            st.success("✅ Connected to Aurora MySQL")
-            if st.button("🔌 Disconnect"):
+            st.success("Connected to Aurora MySQL")
+            if st.button("Disconnect"):
                 st.session_state.connected = False
                 st.session_state.aurora_db = AuroraMySQLManager()
                 st.rerun()
         else:
-            st.error("❌ Not connected")
+            st.error("Not connected")
 
     aurora_db = st.session_state.aurora_db
 
     if not st.session_state.connected:
-        st.header("🔌 Connect to Amazon Aurora MySQL")
+        st.header("Connect to Amazon Aurora MySQL")
         with st.form("aurora_connection"):
             col1, col2 = st.columns(2)
             with col1:
@@ -211,7 +211,7 @@ def main():
                 database = st.text_input("Database Name", placeholder="hr_analytics")
                 username = st.text_input("Username")
                 password = st.text_input("Password", type="password")
-            connect_button = st.form_submit_button("🔗 Connect to Aurora MySQL", type="primary")
+            connect_button = st.form_submit_button("Connect to Aurora MySQL", type="primary")
             if connect_button:
                 if not all([host, database, username, password]):
                     st.error("Please fill in all connection fields")
@@ -229,15 +229,15 @@ def main():
                             time.sleep(1)
                             st.rerun()
     else:
-        st.header("📊 HR Analytics Dashboard")
+        st.header("HR Analytics Dashboard")
         schema = aurora_db.get_hr_schema()
         tables = aurora_db.get_table_names()
         
         with st.sidebar:
-            st.header("📊 HR Database Schema")
-            with st.expander("📋 Full Schema", expanded=False):
+            st.header("HR Database Schema")
+            with st.expander("Full Schema", expanded=False):
                 st.text(schema)
-            st.subheader("📊 Tables")
+            st.subheader("Tables")
             selected_table = st.selectbox("Select table to preview:", [""] + tables)
             if selected_table:
                 sample_data = aurora_db.execute_query(f"SELECT * FROM `{selected_table}` LIMIT 5")
@@ -252,24 +252,24 @@ def main():
             height=120
         )
         
-        if st.button("🔄 Generate & Execute SQL", type="primary"):
+        if st.button("Generate & Execute SQL", type="primary"):
             if not natural_query.strip():
                 st.warning("Please enter a question first!")
             elif not st.session_state.get("openai_api_key"):
                 st.error("Please enter your OpenAI API key in the sidebar!")
             else:
-                with st.spinner("🤖 Generating HR Analytics SQL with AI..."):
+                with st.spinner("Generating HR Analytics SQL with AI..."):
                     sql_query = generate_sql(natural_query, schema)
                 
                 if sql_query:
-                    st.subheader("🔍 Generated MySQL Query")
+                    st.subheader("Generated MySQL Query")
                     st.code(sql_query, language="sql")
                     
-                    with st.spinner("⚡ Executing query on Aurora MySQL..."):
+                    with st.spinner("Executing query on Aurora MySQL..."):
                         results = aurora_db.execute_query(sql_query)
                     
                     if results is not None:
-                        st.subheader("📊 HR Analytics Results")
+                        st.subheader("HR Analytics Results")
                         if len(results) > 0:
                             st.dataframe(results, use_container_width=True)
                             
@@ -289,8 +289,9 @@ def main():
                                 mime="text/csv"
                             )
                         else:
-                            st.info("✅ Query executed successfully but returned no results.")
+                            st.info("Query executed successfully but returned no results.")
                             st.balloons()
 
 if __name__ == "__main__":
+
     main()
